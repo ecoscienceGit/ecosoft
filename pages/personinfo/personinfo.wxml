@@ -1,0 +1,46 @@
+<!--pages/personinfo/personinfo.wxml-->
+<view class="container">
+  <!-- 完善个人信息卡片 -->
+  <view class="info-card">
+    <view class="card-title">完善个人信息</view>
+    
+    <view class="info-item">
+      <text class="label">昵称：</text>
+      <text class="value">{{userInfo.nickName || '匿名用户'}}</text>
+    </view>
+    
+    <view class="info-item editable">
+      <text class="label">邮箱（可选）：</text>
+      <input 
+        class="value-input" 
+        type="text"
+        placeholder="请输入邮箱" 
+        value="{{userInfo.email}}" 
+        bind:input="onEmailInput"
+        placeholder-class="input-placeholder" />
+    </view>
+    
+    <view class="info-item editable">
+      <text class="label">电话（可选）：</text>
+      <input 
+        class="value-input" 
+        type="number"
+        placeholder="请输入电话" 
+        value="{{userInfo.phone}}" 
+        bind:input="onPhoneInput"
+        placeholder-class="input-placeholder" />
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn btn-primary" bindtap="saveUserInfo">保存信息</button>
+  </view>
+
+  <!-- 品牌信息 -->
+  <view class="brand-info-bottom">
+    <text class="brand-name">EcoSCI</text>
+    <text class="brand-desc">知识信息平台</text>
+  </view>
+</view>
+

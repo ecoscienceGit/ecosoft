@@ -1,0 +1,26 @@
+<!-- 商品详情页 -->
+<view class="page">
+  <view class="header">
+    <image class="logo" src="{{logoUrl}}" mode="widthFix"></image>
+  </view>
+
+  <view class="card">
+    <image class="cover" src="{{coverUrl}}" mode="aspectFill"></image>
+    <view class="info">
+      <text class="title">{{product.title}}</text>
+      <text class="price">{{product.price}}</text>
+    </view>
+  </view>
+
+  <view class="desc-card">
+    <view class="desc-title">描述</view>
+    <text class="desc-text">{{product.desc || '暂无'}}</text>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="pay-btn" bindtap="onPayTap">去支付</button>
+  </view>
+</view>
+
+
+

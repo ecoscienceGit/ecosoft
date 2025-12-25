@@ -1,0 +1,225 @@
+/* pages/personinfo/personinfo.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding: 20rpx;
+}
+
+/* 用户头像和昵称编辑区 */
+.user-header-edit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx 40rpx;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景图片 */
+.header-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.avatar-edit-button {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  margin: 0 0 30rpx 0;
+  position: relative;
+  z-index: 1;
+}
+
+.avatar-edit-button::after {
+  border: none;
+}
+
+.avatar-large {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.avatar-edit-icon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 50rpx;
+  height: 50rpx;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.user-info-edit {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.nickname-edit-input {
+  width: 100%;
+  max-width: 500rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+.nickname-placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.edit-hint {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 15rpx;
+  text-align: center;
+}
+
+/* 信息卡片 */
+.info-card {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item.editable {
+  background-color: #fafafa;
+  padding: 20rpx 15rpx;
+  border-radius: 8rpx;
+  margin-bottom: 15rpx;
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666666;
+  width: 200rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333333;
+  flex: 1;
+  word-break: break-all;
+}
+
+.value-input {
+  font-size: 28rpx;
+  color: #333333;
+  flex: 1;
+  background-color: transparent;
+  border: none;
+  outline: none;
+}
+
+.input-placeholder {
+  color: #cccccc;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 40rpx;
+  margin-bottom: 40rpx;
+}
+
+.btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #666666;
+  border: 2rpx solid #e0e0e0;
+}
+
+.btn-secondary:active {
+  background-color: #f5f5f5;
+}
+
+/* 底部品牌信息 */
+.brand-info-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 60rpx;
+  margin-bottom: 40rpx;
+  padding-top: 40rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.brand-info-bottom .brand-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.brand-info-bottom .brand-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+

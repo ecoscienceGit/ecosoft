@@ -1,0 +1,66 @@
+<!--home.wxml-->
+<view class="container">
+  <!-- 模块1 -->
+  <view class="module module-1">
+    <image src="{{logoUrl}}" class="logo-image" mode="widthFix"></image>
+  </view>
+
+  <!-- 模块2 -->
+  <view class="module module-2">
+    <swiper
+      class="swiper"
+      indicator-dots="{{indicatorDots}}"
+      autoplay="{{autoplay}}"
+      interval="{{interval}}"
+      duration="{{duration}}"
+      circular="{{circular}}"
+    >
+      <swiper-item class="swiper-item" wx:for="{{bannerImages}}" wx:key="*this">
+        <image src="{{item}}" class="slide-image" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 模块3（与模块2同高，占位） -->
+  <view class="module module-3">
+    <view class="grid-section">
+      <view
+        class="grid-item"
+        wx:for="{{gridItems}}"
+        wx:key="id"
+        bindtap="onGridItemTap"
+        data-item="{{item}}"
+      >
+        <view class="grid-item-content">
+          <image class="grid-icon" src="{{item.icon}}" mode="aspectFill"></image>
+          <text class="grid-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块4（与模块3同高，占位） -->
+  <view class="module module-4">
+    <view class="product-section">
+      <view
+        class="product-item"
+        wx:for="{{productItems}}"
+        wx:key="id"
+        bindtap="onProductTap"
+        data-item="{{item}}"
+      >
+        <view class="product-item-content">
+          <image class="product-image" src="{{item.image}}" mode="aspectFill"></image>
+          <text class="product-title">{{item.title}}</text>
+          <text class="product-price">{{item.price}}</text>
+        </view>
+      </view>
+
+      <!-- 进入商城（占位：后续补商城页面后再填 url） -->
+      <view class="mall-entry" bindtap="onMallTap" data-url="{{mallUrl}}">
+        <text class="mall-entry-text">进入商城</text>
+        <text class="mall-entry-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

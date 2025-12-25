@@ -1,0 +1,167 @@
+<!--pages/admin/export.wxml-->
+<view class="container">
+  <!-- 权限验证中 -->
+  <view wx:if="{{checkingAuth}}" class="loading-container">
+    <view class="loading-icon">🔐</view>
+    <text class="loading-text">验证管理员权限中...</text>
+  </view>
+
+  <!-- 管理员页面 -->
+  <view wx:elif="{{isAdmin}}" class="admin-content">
+    <!-- 头部信息 -->
+    <view class="header">
+      <view class="header-top">
+        <text class="title">👤 用户数据管理</text>
+        <view class="admin-badge">管理员</view>
+      </view>
+      <view class="stats">
+        <view class="stat-item">
+          <text class="stat-value">{{totalUsers}}</text>
+          <text class="stat-label">总用户数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{users.length}}</text>
+          <text class="stat-label">已加载</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="actions">
+      <button class="btn refresh-btn" bindtap="refresh" disabled="{{loading}}">
+        <text class="btn-icon">🔄</text>
+        <text>{{loading ? '加载中...' : '刷新数据'}}</text>
+      </button>
+      <button class="btn export-btn" bindtap="exportToCSV" disabled="{{!users.length}}">
+        <text class="btn-icon">📥</text>
+        <text>一键导出 CSV</text>
+      </button>
+    </view>
+
+    <!-- 超级管理员专属：管理员管理按钮 -->
+    <view wx:if="{{isSuperAdmin}}" class="super-admin-section">
+      <button class="btn admin-manage-btn" bindtap="showAdminManagement">
+        <text class="btn-icon">👑</text>
+        <text>管理员管理</text>
+      </button>
+    </view>
+
+    <!-- 用户列表 -->
+    <view class="user-list">
+      <view wx:if="{{users.length}}" class="list-title">
+        <text>用户列表</text>
+      </view>
+
+      <!-- 用户卡片 -->
+      <block wx:for="{{users}}" wx:key="_id">
+        <view class="user-card">
+          <view class="user-header">
+            <text class="user-number">#{{index + 1}}</text>
+            <text class="user-nickname">{{item.nickName || '未设置昵称'}}</text>
+          </view>
+          
+          <view class="user-info">
+            <view class="info-row">
+              <text class="info-label">OpenID</text>
+              <view class="info-value-wrapper">
+                <text class="info-value openid">{{item._openid}}</text>
+                <button class="copy-btn" bindtap="copyOpenId" data-openid="{{item._openid}}">
+                  📋 复制
+                </button>
+              </view>
+            </view>
+            
+            <view class="info-row">
+              <text class="info-label">邮箱</text>
+              <text class="info-value">{{item.email || '未填写'}}</text>
+            </view>
+            
+            <view class="info-row">
+              <text class="info-label">电话</text>
+              <text class="info-value">{{item.phone || '未填写'}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 空状态 -->
+      <view wx:if="{{!users.length && !loading}}" class="empty">
+        <text class="empty-icon">📭</text>
+        <text class="empty-text">暂无用户数据</text>
+        <button class="btn refresh-btn" bindtap="refresh">刷新试试</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无权限提示 -->
+  <view wx:else class="no-permission">
+    <text class="no-permission-icon">🚫</text>
+    <text class="no-permission-title">无权限访问</text>
+    <text class="no-permission-text">此页面仅限管理员访问</text>
+  </view>
+
+  <!-- 管理员管理弹窗 -->
+  <view wx:if="{{showAdminManage}}" class="admin-manage-modal">
+    <view class="modal-mask" bindtap="closeAdminManage"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">👑 管理员管理</text>
+        <text class="modal-close" bindtap="closeAdminManage">✕</text>
+      </view>
+      
+      <view class="modal-body">
+        <button class="add-admin-btn" bindtap="showAddAdminDialog">
+          <text>+ 添加管理员</text>
+        </button>
+        
+        <view class="admin-list">
+          <block wx:for="{{admins}}" wx:key="_id">
+            <view class="admin-item">
+              <view class="admin-info">
+                <text class="admin-openid">{{item.openid}}</text>
+                <text wx:if="{{item.isSuperAdmin}}" class="super-badge">超级管理员</text>
+              </view>
+              <button 
+                wx:if="{{!item.isSuperAdmin}}" 
+                class="remove-btn" 
+                bindtap="removeAdmin" 
+                data-id="{{item._id}}"
+                data-openid="{{item.openid}}">
+                删除
+              </button>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加管理员弹窗 -->
+  <view wx:if="{{showAddAdmin}}" class="add-admin-modal">
+    <view class="modal-mask" bindtap="closeAddAdmin"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">选择用户</text>
+        <text class="modal-close" bindtap="closeAddAdmin">✕</text>
+      </view>
+      
+      <view class="modal-body">
+        <text class="add-hint">点击用户即可任命为管理员</text>
+        
+        <view class="user-select-list">
+          <block wx:for="{{users}}" wx:key="_id">
+            <view 
+              class="user-select-item" 
+              bindtap="selectUserAsAdmin"
+              data-openid="{{item._openid}}"
+              data-nickname="{{item.nickName}}">
+              <text class="user-select-name">{{item.nickName || '未设置昵称'}}</text>
+              <text class="user-select-openid">{{item._openid}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

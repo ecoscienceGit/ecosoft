@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="list">
+    <view
+      class="row {{activeIndex === index ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="name"
+      data-index="{{index}}"
+      bindtap="onRowTap"
+    >
+      <text class="row-text">{{item.name}}</text>
+      <text class="row-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="hint">点击列表进入对应公众号帖子</view>
+</view>
+
+
+

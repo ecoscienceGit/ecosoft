@@ -1,0 +1,625 @@
+/**user.wxss**/
+.container {
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding: 20rpx;
+  position: relative;
+}
+
+/* 隐私协议弹窗 */
+.privacy-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.privacy-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.privacy-content {
+  position: relative;
+  width: 600rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.2);
+}
+
+.privacy-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.privacy-text {
+  font-size: 28rpx;
+  line-height: 44rpx;
+  color: #666666;
+  margin-bottom: 40rpx;
+  white-space: pre-wrap;
+}
+
+.privacy-link {
+  color: #07c160;
+  font-weight: bold;
+}
+
+.privacy-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.privacy-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  border: none;
+  padding: 0;
+}
+
+.privacy-btn::after {
+  border: none;
+}
+
+.privacy-btn-disagree {
+  background-color: #f5f5f5;
+  color: #666666;
+}
+
+.privacy-btn-disagree:active {
+  background-color: #e0e0e0;
+}
+
+.privacy-btn-agree {
+  background-color: #07c160;
+  color: #ffffff;
+}
+
+.privacy-btn-agree:active {
+  opacity: 0.8;
+}
+
+
+.user-section {
+  width: 100%;
+}
+
+/* 用户头像和昵称编辑区 */
+.user-header-edit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx 40rpx;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景图片 */
+.header-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.avatar-edit-button {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  margin: 0 0 30rpx 0;
+  position: relative;
+  z-index: 1;
+}
+
+.avatar-edit-button::after {
+  border: none;
+}
+
+.avatar-large {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.user-info-edit {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.nickname-edit-input {
+  width: 100%;
+  max-width: 500rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+.nickname-placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.edit-hint {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 15rpx;
+  text-align: center;
+}
+
+/* 匿名浏览提示 */
+.anonymous-tip {
+  background-color: #fff8e6;
+  border-left: 4rpx solid #ffa940;
+  padding: 20rpx 30rpx;
+  margin-bottom: 30rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #d48806;
+  text-align: center;
+}
+
+/* 完善个人信息入口 */
+.info-entry-bar {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.info-entry-bar:active {
+  background-color: #f5f5f5;
+}
+
+/* 管理员入口特殊样式 */
+.admin-entry {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.3);
+}
+
+.admin-entry .entry-text,
+.admin-entry .entry-arrow {
+  color: #ffffff;
+}
+
+.admin-entry:active {
+  opacity: 0.9;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.entry-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.entry-icon {
+  font-size: 40rpx;
+}
+
+.entry-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.admin-badge {
+  background: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  margin-left: 12rpx;
+  font-weight: 500;
+}
+
+.entry-arrow {
+  font-size: 60rpx;
+  color: #999999;
+  font-weight: 300;
+}
+
+/* 底部品牌信息 */
+.brand-info-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 60rpx;
+  margin-bottom: 40rpx;
+  padding-top: 40rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.brand-info-bottom .brand-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.brand-info-bottom .brand-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 信息卡片 */
+.info-card {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666666;
+  width: 200rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333333;
+  flex: 1;
+  word-break: break-all;
+}
+
+.value.openid {
+  font-size: 24rpx;
+  color: #999999;
+  font-family: monospace;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 40rpx;
+  margin-bottom: 40rpx;
+}
+
+.btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #ffffff;
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #666666;
+  border: 2rpx solid #e0e0e0;
+}
+
+.btn-secondary:active {
+  background-color: #f5f5f5;
+}
+
+/* 登录提示 */
+.login-prompt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 40rpx;
+  background-color: #ffffff;
+}
+
+/* 登录卡片 */
+.login-card {
+  width: 100%;
+  max-width: 600rpx;
+  background-color: #ffffff;
+  padding: 80rpx 40rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-icon-wrapper {
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 50%;
+  border: 4rpx solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+  background-color: #ffffff;
+  position: relative;
+}
+
+/* 用户图标图片 */
+.user-icon-img {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.login-title {
+  font-size: 32rpx;
+  color: #666666;
+  margin-bottom: 50rpx;
+  text-align: center;
+}
+
+.error-message {
+  width: 100%;
+  font-size: 26rpx;
+  color: #ff6b6b;
+  margin-bottom: 30rpx;
+  text-align: center;
+  padding: 20rpx;
+  background-color: #fff5f5;
+  border-radius: 8rpx;
+  box-sizing: border-box;
+}
+
+.login-button {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 30rpx;
+  border: 2rpx solid #000000;
+  border-radius: 8rpx;
+  margin-bottom: 40rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.login-button:active {
+  background-color: #f5f5f5;
+}
+
+.brand-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 80rpx;
+  width: 100%;
+}
+
+.brand-footer .brand-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.brand-footer .brand-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 头像昵称填写表单 */
+.avatar-nickname-form {
+  width: 100%;
+  max-width: 600rpx;
+  background-color: #ffffff;
+  padding: 60rpx 40rpx 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #000000;
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+/* 头像选择区域 */
+.avatar-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.avatar-button {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  margin: 0;
+}
+
+.avatar-circle {
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 50%;
+  border: 4rpx solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.avatar-preview {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+
+.avatar-label {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 25rpx;
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.camera-icon {
+  font-size: 30rpx;
+}
+
+/* 昵称输入区域 */
+.nickname-input-wrapper {
+  width: 100%;
+  margin-bottom: 30rpx;
+}
+
+.input-label {
+  display: none;
+}
+
+.nickname-input-full {
+  width: 100%;
+  height: 90rpx;
+  padding: 0 30rpx;
+  background-color: #ffffff;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333333;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.nickname-input-full::placeholder {
+  color: #cccccc;
+}
+
+/* 微信一键授权按钮 */
+.wechat-auth-btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  background-color: #07c160;
+  color: #ffffff;
+  font-size: 28rpx;
+  border: none;
+  border-radius: 8rpx;
+  margin-bottom: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.wechat-auth-btn::after {
+  border: none;
+}
+
+.wechat-auth-btn:active {
+  opacity: 0.8;
+  background-color: #06ad56;
+}
+
+.auth-btn-icon {
+  font-size: 28rpx;
+}
+
+.form-hint {
+  width: 100%;
+  text-align: center;
+  font-size: 24rpx;
+  color: #666666;
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  background-color: #fff8e6;
+  border-radius: 8rpx;
+  line-height: 36rpx;
+}
+
+/* 品牌信息 */
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 120rpx;
+  width: 100%;
+}
+
+.brand-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.brand-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+

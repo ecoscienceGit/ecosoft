@@ -1,0 +1,140 @@
+<!--pages/team/team.wxml-->
+<view class="team-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-title">团队成员</view>
+    <view class="header-desc">Team Members</view>
+  </view>
+
+  <!-- 管理员工具栏 -->
+  <view class="admin-toolbar" wx:if="{{isAdmin}}">
+    <button class="toolbar-btn" bindtap="toggleEditMode">
+      <text class="icon">{{editMode ? '✓' : '✎'}}</text>
+      <text>{{editMode ? '完成' : '编辑'}}</text>
+    </button>
+    <button class="toolbar-btn add-btn" bindtap="showAddMemberDialog">
+      <text class="icon">+</text>
+      <text>添加成员</text>
+    </button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 团队成员列表 -->
+  <view class="team-list" wx:if="{{!loading}}">
+    <view class="member-card" wx:for="{{teamMembers}}" wx:key="_id">
+      <!-- 成员信息 -->
+      <view class="member-info">
+        <!-- 头像 -->
+        <view class="avatar-wrapper">
+          <image class="member-avatar" src="{{item.avatarUrl}}" mode="aspectFill" lazy-load></image>
+          <view class="avatar-border"></view>
+        </view>
+
+        <!-- 文字信息 -->
+        <view class="member-details">
+          <view class="member-name">{{item.name || '待填写'}}</view>
+          <view class="member-position">{{item.position || '待填写'}}</view>
+          <view class="member-description">{{item.description || '待填写介绍'}}</view>
+        </view>
+      </view>
+
+      <!-- 编辑按钮（仅管理员在编辑模式下可见） -->
+      <view class="member-actions" wx:if="{{isAdmin && editMode}}">
+        <button class="action-btn edit-btn" bindtap="showEditMemberDialog" data-member="{{item}}">
+          <text class="icon">✎</text>
+          <text>编辑</text>
+        </button>
+        <button class="action-btn delete-btn" bindtap="deleteMember" data-member="{{item}}">
+          <text class="icon">×</text>
+          <text>删除</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{teamMembers.length === 0}}">
+      <text class="empty-icon">👥</text>
+      <text class="empty-text">暂无团队成员</text>
+      <button class="empty-btn" wx:if="{{isAdmin}}" bindtap="showAddMemberDialog">添加第一位成员</button>
+    </view>
+  </view>
+
+  <!-- 编辑/添加成员对话框 -->
+  <view class="modal-overlay" wx:if="{{showEditDialog}}" catchtap="closeEditDialog">
+    <view class="modal-container" catchtap="doNothing">
+      <view class="modal-header">
+        <text class="modal-title">{{currentMember ? '编辑成员' : '添加成员'}}</text>
+        <text class="modal-close" bindtap="closeEditDialog">×</text>
+      </view>
+
+      <view class="modal-body">
+        <!-- 头像选择 -->
+        <view class="form-item">
+          <view class="form-label">头像</view>
+          <view class="avatar-upload" bindtap="chooseAvatar">
+            <image class="upload-preview" src="{{editForm.avatarUrl}}" mode="aspectFill"></image>
+            <view class="upload-mask">
+              <text class="upload-icon">📷</text>
+              <text class="upload-text">点击上传</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 姓名 -->
+        <view class="form-item">
+          <view class="form-label">姓名 *</view>
+          <input 
+            class="form-input" 
+            placeholder="请输入姓名" 
+            value="{{editForm.name}}"
+            bindinput="onInputChange"
+            data-field="name"
+            maxlength="20"
+            placeholder-style="color: #999"
+          />
+        </view>
+
+        <!-- 职位 -->
+        <view class="form-item">
+          <view class="form-label">职位 *</view>
+          <input 
+            class="form-input" 
+            placeholder="请输入职位" 
+            value="{{editForm.position}}"
+            bindinput="onInputChange"
+            data-field="position"
+            maxlength="30"
+            placeholder-style="color: #999"
+          />
+        </view>
+
+        <!-- 介绍 -->
+        <view class="form-item">
+          <view class="form-label">介绍</view>
+          <textarea 
+            class="form-textarea" 
+            placeholder="请输入个人介绍" 
+            value="{{editForm.description}}"
+            bindinput="onInputChange"
+            data-field="description"
+            maxlength="200"
+            auto-height
+            placeholder-style="color: #999"
+            show-confirm-bar="{{false}}"
+          />
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="closeEditDialog">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="saveMember">保存</button>
+      </view>
+    </view>
+  </view>
+</view>
+

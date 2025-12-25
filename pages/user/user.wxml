@@ -1,0 +1,75 @@
+<!--user.wxml-->
+<view class="container">
+  <!-- 隐私协议弹窗 -->
+  <view wx:if="{{showPrivacy}}" class="privacy-popup">
+    <view class="privacy-mask"></view>
+    <view class="privacy-content">
+      <view class="privacy-title">隐私保护指引</view>
+      <view class="privacy-text">
+        <text>感谢您使用我们的小程序。在使用前，请您仔细阅读</text>
+        <text class="privacy-link">{{privacyContractName}}</text>
+        <text>。\n\n我们需要获取您的头像和昵称信息，用于完善您的个人资料。\n\n点击"同意"即表示您已阅读并同意该指引。</text>
+      </view>
+      <view class="privacy-buttons">
+        <button class="privacy-btn privacy-btn-disagree" bindtap="handleDisagreePrivacyAuthorization">拒绝</button>
+        <button class="privacy-btn privacy-btn-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="handleAgreePrivacyAuthorization">同意</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用户信息页面 -->
+  <view class="user-section">
+    <!-- 用户头像和昵称编辑区 -->
+    <view class="user-header-edit">
+      <!-- 背景图片 -->
+      <image class="header-background" src="cloud://eco-sci-2goxe9p4cb622d17.6563-eco-sci-2goxe9p4cb622d17-1392540774/background.png" mode="aspectFill"></image>
+      
+      <button class="avatar-edit-button" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <image class="avatar-large" src="{{userInfo.avatarUrl || 'cloud://eco-sci-2goxe9p4cb622d17.6563-eco-sci-2goxe9p4cb622d17-1392540774/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="avatar-edit-icon">📷</view>
+      </button>
+      
+      <view class="user-info-edit">
+      <input 
+        type="nickname" 
+        class="nickname-edit-input" 
+        placeholder="点击输入昵称" 
+        value="{{userInfo.nickName}}" 
+        bind:change="onNicknameInput"
+        placeholder-class="nickname-placeholder" />
+      <text class="edit-hint">会员状态：普通会员</text>
+    </view>
+    </view>
+
+    <!-- 匿名浏览提示 -->
+    <view wx:if="{{!userInfo.nickName && !userInfo.avatarUrl}}" class="anonymous-tip">
+      <text>👤 您正在匿名浏览，随时可以填写信息</text>
+    </view>
+
+    <!-- 完善个人信息入口 -->
+    <view class="info-entry-bar" bindtap="navigateToPersonInfo">
+      <view class="entry-left">
+        <text class="entry-icon">👤</text>
+        <text class="entry-text">完善个人信息</text>
+      </view>
+      <text class="entry-arrow">›</text>
+    </view>
+
+    <!-- 人员管理入口（仅管理员可见） -->
+    <view wx:if="{{isAdmin}}" class="info-entry-bar admin-entry" bindtap="navigateToAdminPanel">
+      <view class="entry-left">
+        <text class="entry-icon">👑</text>
+        <text class="entry-text">人员管理</text>
+        <text class="admin-badge">管理员</text>
+      </view>
+      <text class="entry-arrow">›</text>
+    </view>
+
+    <!-- 品牌信息 -->
+    <view class="brand-info-bottom">
+      <text class="brand-name">EcoSCI</text>
+      <text class="brand-desc">知识信息平台</text>
+    </view>
+  </view>
+</view>
+
